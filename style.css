@@ -418,7 +418,8 @@ h3 + .dated { margin-top: 0.8rem; }
 .bar span { margin-left: 0.5rem; font-weight: 600; white-space: nowrap; }
 /* The stress test: 120 windows, in the width of the page */
 .stress { margin-top: 3rem; }
-.stress .bar i { width: 12px; height: 18px; }
+.stress .bar i, .stress .bar u { width: 12px; height: 18px; }
+.stress ~ h3 { margin-top: 3rem; }
 .stress figcaption { max-width: 78ch; }
 @media (min-width: 900px) { .stress .bars { grid-template-columns: 1fr 1fr; gap: 1.3rem clamp(2rem, 5vw, 4.5rem); } }
 .parts { display: flex; gap: 3px; margin-top: 0.8rem; }

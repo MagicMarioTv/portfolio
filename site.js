@@ -56,7 +56,7 @@ SITE.SCORES = {
   triage: [[6, 9], [10, 10], [6, 10], [9, 10]], // the four test sets, in order
   checker: [[23, 26]],
   sop: [[18, 20]],
-  intake: [[12, 15]],
+  intake: [[12, 15]], // home page: the older version's types. Its own page: the new version, both parts right
 };
 
 // Recorded runs of the fallback triage agent, copied from its saved run files.
@@ -649,7 +649,8 @@ const REPLAY = [
   $$(".case-monitor").forEach((box) => {
     const art = $(".art", box), svg = $("svg", art), keys = make("div", "monitor-keys"), say = speaker(box);
     const { fault, state = "", art: key } = art.dataset, words = make("p", "monitor-words"), tested = PLACES[key].tests.length > 0;
-    const fine = tested ? "One window is one test. The dark ones are the misses." : "Three screens, for the three videos a day.";
+    // A page can say in its own words what its windows stand for (data-words).
+    const fine = art.dataset.words || (tested ? "One window is one test. The dark ones are the misses." : "Three screens, for the three videos a day.");
     const where = make("a", "", "Read what broke");
     where.href = box.dataset.broke;
     const show = (on) => {

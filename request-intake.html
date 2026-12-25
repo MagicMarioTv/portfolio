@@ -57,12 +57,12 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
     <ul class="skills" role="list" aria-label="What it uses"><li>A person approves</li><li>Scored on a test set</li><li>Claude</li><li>n8n</li><li>Slack</li></ul>
     </div>
     <div class="case-monitor" data-broke="#intake-broke">
-      <div class="art" data-art="intake" data-place="case" data-fault="The form link was dead for eight days" data-state="Fixed" aria-hidden="true"></div>
+      <div class="art" data-art="intake" data-place="case" data-fault="The form link was dead for eight days" data-state="Fixed" data-words="These 15 windows are the requests I labeled by hand. The new version misses the 3 dark ones." aria-hidden="true"></div>
     </div>
     <dl class="minute">
     <div><dt>The problem</dt><dd>Requests arrive in every shape. Someone has to work out what each one is and how soon it matters before any work can start.</dd></div>
     <div><dt>What it does</dt><dd>One AI call picks a type from a fixed list and reads any deadline in the text. Code counts the days and sets the urgency. The request then waits in Slack. A yes adds it to the queue, and a no adds nothing.</dd></div>
-    <div class="result"><dt>Result</dt><dd><span class="count" style="--n:12;--of:15" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u></span>On 15 requests I labeled by hand, the older version got the type right on <b class="fig">12</b> and the urgency on 11. I tuned it on the same 15.</dd></div>
+    <div class="result"><dt>Result</dt><dd>On 254 invented requests, the new version got both the type and the urgency right <b class="fig">236</b> times. The older one got 182. Part of that gain is automatic, because the code and the answer key share a rule.</dd></div>
     <div class="wrong"><dt>Still open</dt><dd>Code has counted the days since December 24. That version hasn't handled a real request yet.</dd></div>
     </dl>
   </div>
@@ -88,13 +88,43 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
 
 <section class="part sec-results" id="intake-results" data-name="Results">
   <div class="wrap">
-    <h2>The urgency score went up, and my fix had almost nothing to do with it</h2>
+    <h2>Code took over the counting, and part of the gain is automatic</h2>
+    <p class="lead">On December 24, both versions took the same test of 254 invented requests, once each. The older version got the type and the urgency both right on 182, and the new one on 236. Part of that gain is automatic, because the code and the answer key share a rule.</p>
     <div class="beside">
     <div class="stack">
-      <p>These scores are from the older version, where the model set the urgency itself.</p>
+      <p>The test showed how badly the older version counted. When a request was due in four days or more, it got the urgency right 9 times out of 54. That's why code does the counting now.</p>
+      <p><strong>This isn't a sealed test.</strong> The same 254 requests showed the fault and then scored the fix. No person has checked the answer key for them yet.</p>
+      <p><strong>The new version still gets 18 wrong,</strong> and five requests that used to come out right are wrong now. The most common mistake, 7 times, is sending a file that needs a redelivery to quality review instead.</p>
+      <p>Sixteen of the requests had an order hidden in the text. Two got through: one changed the type, and one put a phone number in the summary.</p>
+    </div>
+    <table class="plain">
+      <caption>The same 254 invented requests, before and after</caption>
+      <thead><tr><th scope="col">What came out right</th><th scope="col">Older version</th><th scope="col">New version</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Type and urgency both, of 254</th><td class="n">182</td><td class="n">236</td></tr>
+        <tr><th scope="row">Urgency, of 254</th><td class="n">190</td><td class="n">251</td></tr>
+        <tr><th scope="row">Type, of 254</th><td class="n">237</td><td class="n">239</td></tr>
+        <tr><th scope="row">Hidden orders resisted, of 16</th><td class="n">8</td><td class="n">14</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figure class="chart stress">
+      <h3>Urgency, where the model still has to read</h3>
+      <p class="sub">92 of the 254 invented requests. One window is one request, and the dark ones came out wrong.</p>
+      <div class="bars">
+        <div class="row"><span>Older version</span><div class="bar alt" style="--n:70;--of:92;--max:92"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><span>70 of 92</span></div></div>
+        <div class="row"><span>New version</span><div class="bar" style="--n:89;--of:92;--max:92"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u><span>89 of 92</span></div></div>
+      </div>
+      <figcaption>This is the part of the gain that isn't automatic. On the other 162, the form alone settles the urgency. The older version got 120 of those right. The new one gets all 162, and it has to, because the code uses the same rule as the answer key.</figcaption>
+    </figure>
+    <h3>The first test: the score went up, and my fix had almost nothing to do with it</h3>
+    <div class="beside">
+    <div class="stack">
+      <p>This was the older version, where the model set the urgency itself, on 15 requests I labeled by hand.</p>
       <p>In the first run, urgency was right on 8 of 13. I rewrote the definitions and ran it again: 11 of 15. That looked like a 12 point gain. The type score slipped from 13 to 12.</p>
       <p>Then I compared the two runs one request at a time. The model had changed its urgency answer on one request out of fifteen. The rest of the gain came from labels I'd changed, and from two requests I hadn't labeled the first time.</p>
-      <p>There's no sealed set here. I tested on the same 15 requests I used to write the fix, which is why the triage agent and the video checker keep one aside.</p>
+      <p>There's no sealed set here either. I tested on the same 15 requests I used to write the fix, which is why the triage agent and the video checker keep one aside.</p>
+      <p>The new version gets both parts right on 12 of these 15, and the older one got 9. One got worse: a live title showing the wrong name now comes out as low, and I'd labeled it urgent.</p>
     </div>
     <table class="plain">
       <caption>Why the urgency score moved</caption>
@@ -129,7 +159,7 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
       <h2>What isn't finished</h2>
       <ul role="list">
         <li>The version that counts the days in code hasn't handled a real request yet.</li>
-        <li>The code on GitHub and the walkthrough still show the older version, where the model set the urgency.</li>
+        <li>The code on GitHub and the walkthrough still show the older version, where the model set the urgency. The 254 request test isn't public.</li>
         <li>Two identical requests make two entries. Nothing catches the copy.</li>
         <li>A request nobody answers waits quietly. It needs a reminder.</li>
         <li>The public form has no limit on how often it can be used. A real one would.</li>
@@ -137,7 +167,7 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
     </div>
     <div>
       <h2>My part</h2>
-      <p>I labeled the 15 requests, set the urgency rules from general experience of this kind of work, tested the form and the approval step, and recorded the walkthrough. Claude Code wrote the script that builds the workflow, the step that counts the days, and the scoring step. Every request in the test is invented.</p>
+      <p>I labeled the 15 requests, set the urgency rules from general experience of this kind of work, tested the form and the approval step, and recorded the walkthrough. Claude Code wrote the script that builds the workflow, the step that counts the days, and the scoring step. It also wrote the 254 requests and their answer key, from my rules. Every request in both tests is invented.</p>
       <p>Built with n8n (a workflow automation tool), Claude Haiku 4.5, Slack and Google Sheets. The older version cost about a tenth of a cent a request.</p>
       <ul role="list">
         <li><a href="https://www.loom.com/share/707c524b660a4813927403be195a0c13">Watch the walkthrough</a> (4 and a half minutes)</li>
