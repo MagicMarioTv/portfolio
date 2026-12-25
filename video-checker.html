@@ -52,7 +52,7 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
     <div class="case-words">
       <h1>Video quality checker</h1>
       <p class="lead">Code checks a video file for black picture, frozen picture, bad sound and caption faults, and a person judges what depends on intent. AI's only part is to explain each finding in plain words.</p>
-      <p class="case-go"><a class="btn" href="#checker-miss">See the one it missed</a></p>
+      <p class="case-go"><a class="btn" href="#checker-miss">See the one it missed</a> <a class="btn quiet" href="https://github.com/MagicMarioTv/video-quality-checker">Read the code</a></p>
     </div>
     <ul class="skills" role="list" aria-label="What it uses"><li>Video and audio</li><li>Scored on a test set</li><li>Claude</li><li>Python</li><li>FFmpeg</li></ul>
     </div>
@@ -63,7 +63,7 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
     <div><dt>The problem</dt><dd>A black screen can be a fault, or a fade the editor wanted. Simple detectors flag both, so someone has to check every alarm.</dd></div>
     <div><dt>What it does</dt><dd>Code measures the picture, the sound and the captions. Each finding gets one of three labels: fault, person decides, or note.</dd></div>
     <div class="result"><dt>Result</dt><dd><span class="count" style="--n:23;--of:26" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u></span>On 44 test clips kept sealed until the end, it caught <b class="fig">23 of 26</b> faults and raised 7 false alarms. All 4 judgment calls went to a person, plus one that didn't need to.</dd></div>
-    <div class="wrong"><dt>Still open</dt><dd>It's a prototype. Every test clip is computer generated, and it has never been run on real footage.</dd></div>
+    <div class="wrong"><dt>Still open</dt><dd>It's a prototype. It has been tested on 24 real NASA videos, but never on broadcast files, and no video operator has used it.</dd></div>
     </dl>
   </div>
 </section>
@@ -131,6 +131,10 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
     </div>
     <p>This compares only the 13 faults that have a start and an end: black, frozen or silent stretches. The checker doesn't measure better than FFmpeg. It uses FFmpeg. What it adds is the decision.</p>
     <p>A 20 second clip at 640 by 360 takes about 0.7 seconds to check on one desktop PC.</p>
+    <h3>On real footage</h3>
+    <p>The clips above are computer generated. On December 24 the checker also ran on 24 short NASA videos: 12 for practice, which led to three rule changes, and 12 kept sealed until those changes were in. In copies of the sealed videos with a fault planted in them, it caught 11 of 11.</p>
+    <p>On the 12 sealed videos left as they were, it raised 4 false alarms, on 3 of them. With the old rules it was 33. It also called one video a fault for being silent on purpose, when a person should decide that. These counts leave out loudness and captions. The other scores on this page are from before the rule changes.</p>
+    <p>Video credit: NASA, which doesn't endorse this project.</p>
     <h3>The AI's explanations</h3>
     <div class="pair">
       <figure class="chart">
@@ -168,7 +172,7 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
     <table class="faults">
       <thead><tr><th scope="col">Problem</th><th scope="col">What happened</th><th scope="col">What changed</th></tr></thead>
       <tbody>
-        <tr><th scope="row">A slow zoom looked frozen</th><td data-l="What happened">One clip with a very slow zoom set off three of the seven false alarms.</td><td data-l="What changed"><span class="tag-open">Not fixed</span> Nothing yet.</td></tr>
+        <tr><th scope="row">A slow zoom looked frozen</th><td data-l="What happened">One clip with a very slow zoom set off three of the seven false alarms.</td><td data-l="What changed">A freeze now has to stop dead to count as a fault, a rule that came out of the real footage. Scored again, those three alarms are gone.</td></tr>
         <tr><th scope="row">Lost sound in a quiet moment got through</th><td data-l="What happened">In a practice clip, the sound dropped out during a pause in speech, so it looked like a fade.</td><td data-l="What changed">The rule now asks whether the sound just before the gap was clearly above silence.</td></tr>
         <tr><th scope="row">The AI said a freeze wasn't planned</th><td data-l="What happened">In a practice run, every number in the explanation was right, so the check let it through. But nothing had measured what anyone planned.</td><td data-l="What changed">The model's instructions now say what a fault doesn't prove, and the next practice run had no claim like it. Code still can't catch a wrong claim with no number in it.</td></tr>
         <tr><th scope="row">A clip had a fault nobody planted</th><td data-l="What happened">One caption was made too long on purpose. The checker also said it went by too fast to read, and it was right.</td><td data-l="What changed">The clip was fixed, not the answer key.</td></tr>
@@ -183,17 +187,19 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
     <div>
       <h2>What isn't finished</h2>
       <ul role="list">
-        <li>All 82 clips are generated. I haven't tried it on real footage.</li>
+        <li>The only real footage so far is 24 short NASA videos made for the web. It hasn't run on broadcast files, and no video operator has used it or checked the answer key.</li>
         <li>Claude Code read and judged the explanations. No person has scored them yet.</li>
         <li>The model isn't told how long the file is, so it called one file silent for "the first 20 seconds" when the whole file was.</li>
         <li>The same tool wrote the clips and the checker, so "sealed" means kept out of tuning, not blind.</li>
-        <li>The code isn't on GitHub yet.</li>
       </ul>
     </div>
     <div>
       <h2>My part</h2>
       <p>I gave Claude Code a brief with the rules in it. Code measures, and the AI never invents a measurement. The answer key comes before the checker. One set stays sealed until the fixes are in, and every miss gets listed. Claude Code wrote the checker, the clips and the key from that.</p>
       <p>Built with Python, FFmpeg and Claude Haiku 5.5. The loudness limits come from EBU R 128, and the caption limits from Netflix's public timed text guides.</p>
+      <ul role="list">
+        <li><a href="https://github.com/MagicMarioTv/video-quality-checker">Read the full write-up and code</a></li>
+      </ul>
     </div>
   </div>
 </section>

@@ -398,6 +398,7 @@ h3 + .dated { margin-top: 0.8rem; }
 .pair ~ p, .pair ~ .stack, .pair ~ details { margin-top: 1.5rem; }
 .pair ~ p + p { margin-top: 0.8rem; }
 .pair ~ h3 { margin-top: 3rem; }
+.pair ~ h3 + p { margin-top: 0.8rem; }
 .pair ~ .pair { margin-top: 0.8rem; }
 .chart .sub, .chart figcaption { color: var(--soft); }
 .chart .sub { margin-top: 0.2rem; }
