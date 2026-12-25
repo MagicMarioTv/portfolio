@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06131f">
+<title>Media request triage | Mario Moreno</title>
+<meta name="description" content="AI sorts incoming requests by type and urgency, and holds each one for a person&#x27;s approval in Slack. What it got right, what broke, and what is still open.">
+<meta property="og:title" content="Media request triage | Mario Moreno">
+<meta property="og:description" content="AI sorts incoming requests by type and urgency, and holds each one for a person&#x27;s approval in Slack. What it got right, what broke, and what is still open.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mario Moreno">
+<link rel="canonical" href="https://mariomoreno.dev/request-intake.html">
+<meta property="og:url" content="https://mariomoreno.dev/request-intake.html">
+<meta property="og:image" content="https://mariomoreno.dev/share/request-intake.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+document.documentElement.classList.add("js");
+try { if (localStorage.getItem("still")) document.documentElement.dataset.still = ""; } catch {}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/city-wide-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/city-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*.pdf"}}]}, "eagerness": "moderate"}]}
+</script>
+</head>
+<body>
+<div class="page case" id="request-intake" data-p="intake" data-title="Media request triage | Mario Moreno">
+<header class="top"><a class="skip" href="#main">Skip to the content</a>
+  <div class="wrap bar">
+    <a class="me" href="index.html">Mario Moreno</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-request-intake">Menu</button>
+    <nav class="menu" id="menu-request-intake" aria-label="Site"><ul class="menu-main">
+      <li><a href="index.html#work">Projects</a><ul class="menu-projects"><li><a href="triage-agent.html">Fallback triage agent</a></li><li><a href="video-checker.html">Video quality checker</a></li><li><a href="sop-search.html">SOP search assistant over MCP</a></li><li><a href="request-intake.html" aria-current="page">Media request triage</a></li></ul></li>
+      <li><a href="index.html#how">How I build</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><button class="motion" type="button">Pause motion</button></li>
+      <li class="menu-contact"><a href="index.html#contact">Get in touch</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+<section class="case-hero" id="intake-top">
+  <div class="wrap">
+    <div class="case-left">
+    <div class="crumbs"><p><a href="index.html#work">All projects</a> <span>Project 4 of 4</span></p><nav class="case-keys" aria-label="The four projects"><ul><li data-p="triage"><a href="triage-agent.html">Triage<span class="sr">: Fallback triage agent</span></a></li><li data-p="checker"><a href="video-checker.html">Checker<span class="sr">: Video quality checker</span></a></li><li data-p="sop"><a href="sop-search.html">SOP<span class="sr">: SOP search assistant over MCP</span></a></li><li data-p="intake"><a href="request-intake.html" aria-current="page">Requests<span class="sr">: Media request triage</span></a></li></ul></nav></div>
+    <div class="case-words">
+      <h1>Media request triage</h1>
+      <p class="lead">AI sorts incoming requests by type and urgency, and nothing joins the queue until a person approves it in Slack. A form takes them in, such as redeliveries and caption fixes.</p>
+      <p class="case-go"><a class="btn" href="https://www.loom.com/share/707c524b660a4813927403be195a0c13">Watch the walkthrough, 4 and a half minutes</a> <a class="btn quiet" href="https://github.com/MagicMarioTv/n8n-automations/tree/main/w7-media-request-triage">Read the code</a></p>
+    </div>
+    <ul class="skills" role="list" aria-label="What it uses"><li>A person approves</li><li>Scored on a test set</li><li>Claude</li><li>n8n</li><li>Slack</li></ul>
+    </div>
+    <div class="case-monitor" data-broke="#intake-broke">
+      <div class="art" data-art="intake" data-place="case" data-fault="The form link was dead for eight days" data-state="Fixed" aria-hidden="true"></div>
+    </div>
+    <dl class="minute">
+    <div><dt>The problem</dt><dd>Requests arrive in every shape. Someone has to work out what each one is and how soon it matters before any work can start.</dd></div>
+    <div><dt>What it does</dt><dd>One AI call picks a type and an urgency from fixed lists and gives its reason. The request then waits in Slack. A yes adds it to the queue, and a no adds nothing.</dd></div>
+    <div class="result"><dt>Result</dt><dd><span class="count" style="--n:12;--of:15" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u></span>On 15 requests I labeled by hand, it got the type right on <b class="fig">12</b> and the urgency on 11. I tuned it on the same 15.</dd></div>
+    <div class="wrong"><dt>Still open</dt><dd>It marks requests with plenty of time as more pressing than they are. That's one reason a person approves every one.</dd></div>
+    </dl>
+  </div>
+</section>
+<nav class="jump" aria-label="On this page"><ol><li><a href="#intake-top">Summary</a></li><li><a href="#intake-how">How it works</a></li><li><a href="#intake-results">Results</a></li><li><a href="#intake-broke">What broke</a></li><li><a href="#intake-open">Unfinished</a></li></ol></nav>
+
+<section class="part sec-how" id="intake-how" data-name="How it works">
+  <div class="wrap">
+    <h2>One short AI step between a form and a person</h2>
+    <figure class="flow" data-flow>
+      <ol class="steps" role="list">
+        <li class="step me"><span class="who">Person</span><b>Send a request</b><span class="say">Someone fills in who they are, the title, the platform, the deadline and what's wrong.</span></li>
+        <li class="step code"><span class="who">Code</span><b>Tidy it up</b><span class="say">Code puts every request in one shape and adds today's date, because a model doesn't know what day it is.</span></li>
+        <li class="step ai"><span class="who">AI model</span><b>Sort it</b><span class="say">Claude Haiku 4.5 picks one of five types and one of three urgency levels, with a sentence saying why.</span></li>
+        <li class="step me"><span class="who">Person</span><b>Approve or decline</b><span class="say">The request waits in Slack for as long as it takes. Slack records who clicked.</span></li>
+        <li class="step code"><span class="who">Code</span><b>Queue it</b><span class="say">A yes becomes a row in the queue. A no posts a note and writes nothing.</span></li>
+      </ol>
+      <figcaption>The form collects the facts, so the model never has to pull a name or a title out of a paragraph.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="part sec-results" id="intake-results" data-name="Results">
+  <div class="wrap">
+    <h2>The urgency score went up, and my fix had almost nothing to do with it</h2>
+    <div class="beside">
+    <div class="stack">
+      <p>In the first run, urgency was right on 8 of 13. I rewrote the definitions and ran it again: 11 of 15. That looked like a 12 point gain. The type score slipped from 13 to 12.</p>
+      <p>Then I compared the two runs one request at a time. The model had changed its urgency answer on one request out of fifteen. The rest of the gain came from labels I'd changed, and from two requests I hadn't labeled the first time.</p>
+      <p>There's no sealed set here. I tested on the same 15 requests I used to write the fix, which is why the triage agent and the video checker keep one aside.</p>
+    </div>
+    <table class="plain">
+      <caption>Why the urgency score moved</caption>
+      <thead><tr><th scope="col">Requests</th><th scope="col">What changed</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2</th><td>I changed the label and the test date. The model gave the same answer both times.</td></tr>
+        <tr><th scope="row">2</th><td>They had no label the first time, so they weren't counted. One of them is the single answer my rewrite changed.</td></tr>
+        <tr><th scope="row">1</th><td>Got worse. The label moved and the model's answer didn't.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="part sec-broke" id="intake-broke" data-name="What broke">
+  <div class="wrap">
+    <h2>What broke</h2>
+    <table class="faults">
+      <thead><tr><th scope="col">Problem</th><th scope="col">What happened</th><th scope="col">What changed</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">It states the rule, then breaks it</th><td data-l="What happened">One reason read "the deadline of 2026-09-22 is 10 days away, falling within 24-72 hours". Three later submissions through the form showed the same slip.</td><td data-l="What changed"><span class="tag-open">Not fixed here</span> Counting days is arithmetic, so in the triage agent code does it.</td></tr>
+        <tr><th scope="row">The form link was dead for eight days</th><td data-l="What happened">My notes said it worked. Nobody had opened it. It gave an error page the first time I tried it on my phone.</td><td data-l="What changed">I don't write down that something works until I've named the check that showed it.</td></tr>
+        <tr><th scope="row">One capital letter</th><td data-l="What happened">A step was named "Flatten For Approval", and I had typed "Flatten for Approval" elsewhere. Only the decline path failed.</td><td data-l="What changed">I pick names from the list instead of typing them.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="part sec-open" id="intake-open" data-name="Unfinished">
+  <div class="wrap duo">
+    <div>
+      <h2>What isn't finished</h2>
+      <ul role="list">
+        <li>Two identical requests make two entries. Nothing catches the copy.</li>
+        <li>A request nobody answers waits quietly. It needs a reminder.</li>
+        <li>The public form has no limit on how often it can be used. A real one would.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>My part</h2>
+      <p>I labeled the 15 requests, set the urgency rules from general experience of this kind of work, tested the form and the approval step, and recorded the walkthrough. Claude Code wrote the script that builds the workflow, and the scoring step. Every request in the test is invented.</p>
+      <p>Built with n8n (a workflow automation tool), Claude Haiku 4.5, Slack and Google Sheets. It costs about a tenth of a cent a request.</p>
+      <ul role="list">
+        <li><a href="https://www.loom.com/share/707c524b660a4813927403be195a0c13">Watch the walkthrough</a> (4 and a half minutes)</li>
+        <li><a href="https://github.com/MagicMarioTv/n8n-automations/tree/main/w7-media-request-triage">Read the full write-up and code</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="ask-me"><div class="wrap">
+  <h2>Questions about this one?</h2>
+  <p><a class="btn" href="index.html#contact">Get in touch</a> <a class="btn quiet" href="https://www.linkedin.com/in/mario-moreno-a219399b">LinkedIn</a></p>
+</div></section>
+<nav class="next" aria-label="More projects"><div class="wrap">
+  <a class="onward" data-p="triage" href="triage-agent.html"><span>Next project</span> <b>Fallback triage agent</b></a>
+  <a class="before" href="sop-search.html"><span>Previous project: SOP search assistant over MCP</span></a>
+  <a class="all" href="index.html#work">All four projects</a>
+</div></nav>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>Every row, request, title and ID here is invented. The kinds of problems come from operations work, and the views are mine.</p>
+</div></footer>
+</div>
+</body>
+</html>

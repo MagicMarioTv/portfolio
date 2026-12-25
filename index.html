@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06131f">
+<title>Mario Moreno | AI automation</title>
+<meta name="description" content="AI automation projects by Mario Moreno. What the AI does in each one, how it was tested, what broke, and what is still open.">
+<meta property="og:title" content="Mario Moreno | AI automation">
+<meta property="og:description" content="AI automation projects by Mario Moreno. What the AI does in each one, how it was tested, what broke, and what is still open.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mario Moreno">
+<link rel="canonical" href="https://mariomoreno.dev/">
+<meta property="og:url" content="https://mariomoreno.dev/">
+<meta property="og:image" content="https://mariomoreno.dev/share/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+document.documentElement.classList.add("js");
+try { if (localStorage.getItem("still")) document.documentElement.dataset.still = ""; } catch {}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/city-wide-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/city-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*.pdf"}}]}, "eagerness": "moderate"}]}
+</script>
+</head>
+<body>
+<div class="page home" id="home" data-p="home" data-title="Mario Moreno | AI automation">
+<header class="top"><a class="skip" href="#main">Skip to the content</a>
+  <div class="wrap bar">
+    <a class="me" href="index.html">Mario Moreno</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-index">Menu</button>
+    <nav class="menu" id="menu-index" aria-label="Site"><ul class="menu-main">
+      <li><a href="index.html#work">Projects</a><ul class="menu-projects"><li><a href="triage-agent.html">Fallback triage agent</a></li><li><a href="video-checker.html">Video quality checker</a></li><li><a href="sop-search.html">SOP search assistant over MCP</a></li><li><a href="request-intake.html">Media request triage</a></li></ul></li>
+      <li><a href="index.html#how">How I build</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><button class="motion" type="button">Pause motion</button></li>
+      <li class="menu-contact"><a href="index.html#contact">Get in touch</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-words">
+    <h1>I build AI automations, test them, and write down what breaks.</h1>
+    <p class="lead job">I'm moving into AI work, and learning it by building.</p>
+  </div>
+  <div class="hero-more">
+    <p>I'm Mario Moreno. Every project here shows what the AI does, what a person decides, how I tested it and what's still wrong with it.</p>
+    <p class="hero-go"><a class="btn" href="#work">See the four projects</a> <a class="btn quiet" href="Mario_Moreno_Resume.pdf">Résumé<span class="sr"> (PDF)</span></a> <a class="btn quiet" href="#contact">Get in touch</a></p>
+  </div>
+  <div class="desk" data-desk></div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="work-head">
+      <h2>Four AI projects, with what went wrong in each</h2>
+      <p class="lead">Every lit window is a test it passed, and every dark one is a miss.</p>
+    </div>
+    <ol class="projects" role="list">
+      <li class="project" data-p="triage">
+        <div class="art" data-art="triage" data-place="card" aria-hidden="true"></div>
+        <h3><a href="triage-agent.html">Fallback triage agent</a></h3>
+        <p class="state">Public since December 24</p>
+        <p class="what">An AI agent looks into failed deliveries that the automatic rules can't place, and suggests which team should take each one. A person approves every answer.</p>
+        <p class="result"><b class="fig">31 of 39</b> unseen test rows sent to the right team. Always giving the most common answer gets 19.</p>
+        <p class="wrong"><span>What went wrong</span> <b>One round scored 6 of 10, no better than a guess. The next scored 9.</b></p>
+        <ul class="tools" aria-label="Built with"><li>Claude</li><li>MCP</li><li>n8n</li><li>Python</li><li>AWS</li><li>Slack</li></ul>
+        <p class="go"><a href="triage-agent.html">Open the case study<span class="sr">: Fallback triage agent</span></a> <a href="https://www.loom.com/share/b1785b21e0cb4baf925a319a48563529">Watch it, 4:21</a> <a href="triage-agent.html#triage-try">Make the call yourself</a></p>
+      </li>
+      <li class="project" data-p="checker">
+        <div class="art" data-art="checker" data-place="card" aria-hidden="true"></div>
+        <h3><a href="video-checker.html">Video quality checker</a></h3>
+        <p class="state">Prototype</p>
+        <p class="what">Code checks a video file for black picture, frozen picture, bad sound and caption faults. AI explains each finding in plain words, and a person judges what depends on intent.</p>
+        <p class="result"><b class="fig">23 of 26</b> planted faults caught in 44 sealed test clips, with 7 false alarms.</p>
+        <p class="wrong is-open"><span>What went wrong</span> <b>Took a lost picture for a fade.</b> <span class="fault-state is-open">Still open</span></p>
+        <ul class="tools" aria-label="Built with"><li>Claude</li><li>Python</li><li>FFmpeg</li></ul>
+        <p class="go"><a href="video-checker.html">Open the case study<span class="sr">: Video quality checker</span></a> <a href="video-checker.html#checker-miss">See the one it missed</a></p>
+      </li>
+      <li class="project" data-p="sop">
+        <div class="art" data-art="sop" data-place="card" aria-hidden="true"></div>
+        <h3><a href="sop-search.html">SOP search assistant over MCP</a></h3>
+        <p class="state">Test build</p>
+        <p class="what">Lets an AI assistant search operating procedures and name its source. I reviewed the test questions and answers by hand before scoring.</p>
+        <p class="result"><b class="fig">18 of 20</b> test questions right on both the answer and the source, in its own chat version.</p>
+        <p class="wrong"><span>What went wrong</span> <b>Quoted a retired procedure as current.</b> <span class="fault-state">Fixed</span></p>
+        <ul class="tools" aria-label="Built with"><li>Claude</li><li>MCP</li><li>n8n</li><li>Qdrant</li></ul>
+        <p class="go"><a href="sop-search.html">Open the case study<span class="sr">: SOP search assistant over MCP</span></a> <a href="https://www.loom.com/share/1404deec8dd842cebafd55f93ed1f014">Watch it, 4:37</a></p>
+      </li>
+      <li class="project" data-p="intake">
+        <div class="art" data-art="intake" data-place="card" aria-hidden="true"></div>
+        <h3><a href="request-intake.html">Media request triage</a></h3>
+        <p class="state">Test build</p>
+        <p class="what">AI sorts incoming requests by type and urgency, then waits for a person's yes in Slack.</p>
+        <p class="result"><b class="fig">12 of 15</b> test requests given the right type, and 11 the right urgency. I tuned it on the same 15.</p>
+        <p class="wrong"><span>What went wrong</span> <b>The form link was dead for eight days.</b> <span class="fault-state">Fixed</span></p>
+        <ul class="tools" aria-label="Built with"><li>Claude</li><li>n8n</li><li>Slack</li></ul>
+        <p class="go"><a href="request-intake.html">Open the case study<span class="sr">: Media request triage</span></a> <a href="https://www.loom.com/share/707c524b660a4813927403be195a0c13">Watch it, 4 and a half minutes</a></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="part sec-asks" id="asks">
+  <div class="wrap">
+    <h2>Four questions I ask before I trust an automation</h2>
+    <div class="asks">
+      <div>
+        <h3>What happens if it runs twice?</h3>
+        <p><strong>Nothing new, if I built it right.</strong> Load the same file into the triage agent's tracker a second time and all five good rows come back unchanged. Media request triage still fails this one: send the same request twice and you get two entries.</p>
+      </div>
+      <div>
+        <h3>What happens when it fails and nobody is watching?</h3>
+        <p><strong>The triage agent tries a row three times.</strong> If it still has no answer, the row goes on a list with the reason, and an 8 AM message tells me it's there.</p>
+      </div>
+      <div>
+        <h3>What does it cost?</h3>
+        <p><strong>About $0.0019 to triage a row and $0.0044 to answer a question.</strong> Both come from counted tokens, not estimates. Where a step has one right answer, ordinary code should do it, because code is free and doesn't guess.</p>
+      </div>
+      <div>
+        <h3>How do I know it's right?</h3>
+        <p><strong>The right answers go on paper first.</strong> I learned that on media request triage, where I changed labels after the first run. For the triage agent and the video checker, one set of tests also stayed aside until the fixes were in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part sec-build" id="how">
+  <div class="wrap">
+    <h2>How I build with AI</h2>
+    <p class="lead">Claude Code, an AI coding tool, wrote nearly all of the code behind these projects. I'm newer to software engineering. What I bring is choosing what to build, judging whether it works, and knowing how operations go wrong.</p>
+    <div class="duo">
+      <div>
+        <h3 class="sign me">What I do</h3>
+        <ul>
+          <li>Pick the problem and write the rules it has to follow.</li>
+          <li>Label the right answers by hand where judgment is needed.</li>
+          <li>Decide which steps need a person's yes.</li>
+          <li>Read the results, then choose what to fix, what to leave and what to say about it.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sign ai">What Claude Code does</h3>
+        <ul>
+          <li>Writes the scripts and generates the larger workflows from my brief.</li>
+          <li>Writes test cases and runs the checks.</li>
+          <li>Drafts the documentation.</li>
+          <li>Asks before it spends money, publishes or pushes anything.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part sec-small" id="smaller">
+  <div class="wrap">
+    <h2>Smaller builds</h2>
+    <div class="asks two">
+      <div>
+        <h3>An AI agent against a single prompt</h3>
+        <dl class="tokens" style="--max:14.7">
+          <div style="--v:1"><dt>Single prompt</dt><dd>The starting point</dd></div>
+          <div style="--v:14.7"><dt>Agent</dt><dd>14.7 times the tokens</dd></div>
+        </dl>
+        <p>I asked both the same three questions. Tokens are the units AI models charge by. The agent also answered two questions that the plain prompt couldn't, because it could look things up. Three questions is a quick test, not a study.</p>
+        <p class="go"><a href="https://github.com/MagicMarioTv/n8n-automations/tree/main/w8-ops-agent">Read the write-up</a></p>
+      </div>
+      <div>
+        <h3>My own automation server</h3>
+        <p>The workflows here run in n8n, a workflow automation tool, on a small cloud server that I set up with Docker and HTTPS.</p>
+        <p class="go"><a href="https://github.com/MagicMarioTv/n8n-automations/tree/main/w6-vps-deploy">Read how it's deployed</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="part sec-about" id="about">
+  <div class="wrap split">
+    <h2>About me</h2>
+    <div class="stack">
+      <p>I'm moving into work with AI at its center. This year I've put my effort into learning how AI agents and automations work and how to test them, mostly by building them and writing down where they fail.</p>
+      <p>I work in media operations today, and I enjoy it. What I want to get deeper into is automation and AI, in that field or any other.</p>
+      <h3>Certificates</h3>
+      <dl class="dated">
+        <div><dt>August 2026</dt><dd><a href="https://www.credly.com/badges/60789d91-265e-447e-a52f-1d64f2aa2a3f">Claude Certified Associate, Foundations</a> (Anthropic)</dd></div>
+        <div><dt>September 2026</dt><dd>AI Agents course, certificate of completion (Hugging Face)</dd></div>
+        <div><dt>September 2026</dt><dd>n8n Academy Foundations, N8N101 to N8N103</dd></div>
+      </dl>
+      <h3>Work and school</h3>
+      <dl class="dated">
+        <div class="now"><dt>May 2021 to now</dt><dd>Encoding Specialist, Skydance (formerly Warner Bros. Discovery), Atlanta</dd></div>
+        <div><dt>June 2015 to May 2021</dt><dd>Master Control Operator, Cox Media Group, Jacksonville</dd></div>
+        <div><dt>2015</dt><dd>AAS in Digital Video and Cinema Production, Northwest Vista College</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="part sec-contact contact" id="contact">
+  <div class="wrap split">
+    <h2>Get in touch</h2>
+    <div class="stack">
+      <p>I'm glad to talk about AI automation, workflow automation and AI operations, in any field.</p>
+      <ul>
+        <li class="mail"><a href="mailto:mariomorenojr13@gmail.com">mariomorenojr13@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/mario-moreno-a219399b">LinkedIn</a></li>
+        <li><a href="https://github.com/MagicMarioTv">GitHub</a></li>
+        <li><a href="Mario_Moreno_Resume.pdf">Résumé (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="lot" aria-hidden="true"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>Every row, request, title and ID here is invented. The kinds of problems come from operations work, and the views are mine.</p>
+</div></footer>
+</div>
+</body>
+</html>

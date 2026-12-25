@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06131f">
+<title>Video quality checker | Mario Moreno</title>
+<meta name="description" content="A checker that finds black picture, frozen picture, bad sound and caption faults in a video file, and separates faults from choices a person has to judge. Scored on 44 sealed clips.">
+<meta property="og:title" content="Video quality checker | Mario Moreno">
+<meta property="og:description" content="A checker that finds black picture, frozen picture, bad sound and caption faults in a video file, and separates faults from choices a person has to judge. Scored on 44 sealed clips.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mario Moreno">
+<link rel="canonical" href="https://mariomoreno.dev/video-checker.html">
+<meta property="og:url" content="https://mariomoreno.dev/video-checker.html">
+<meta property="og:image" content="https://mariomoreno.dev/share/video-checker.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+document.documentElement.classList.add("js");
+try { if (localStorage.getItem("still")) document.documentElement.dataset.still = ""; } catch {}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/city-wide-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/city-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*.pdf"}}]}, "eagerness": "moderate"}]}
+</script>
+</head>
+<body>
+<div class="page case" id="video-checker" data-p="checker" data-title="Video quality checker | Mario Moreno">
+<header class="top"><a class="skip" href="#main">Skip to the content</a>
+  <div class="wrap bar">
+    <a class="me" href="index.html">Mario Moreno</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-video-checker">Menu</button>
+    <nav class="menu" id="menu-video-checker" aria-label="Site"><ul class="menu-main">
+      <li><a href="index.html#work">Projects</a><ul class="menu-projects"><li><a href="triage-agent.html">Fallback triage agent</a></li><li><a href="video-checker.html" aria-current="page">Video quality checker</a></li><li><a href="sop-search.html">SOP search assistant over MCP</a></li><li><a href="request-intake.html">Media request triage</a></li></ul></li>
+      <li><a href="index.html#how">How I build</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><button class="motion" type="button">Pause motion</button></li>
+      <li class="menu-contact"><a href="index.html#contact">Get in touch</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+<section class="case-hero" id="checker-top">
+  <div class="wrap">
+    <div class="case-left">
+    <div class="crumbs"><p><a href="index.html#work">All projects</a> <span>Project 2 of 4</span></p><nav class="case-keys" aria-label="The four projects"><ul><li data-p="triage"><a href="triage-agent.html">Triage<span class="sr">: Fallback triage agent</span></a></li><li data-p="checker"><a href="video-checker.html" aria-current="page">Checker<span class="sr">: Video quality checker</span></a></li><li data-p="sop"><a href="sop-search.html">SOP<span class="sr">: SOP search assistant over MCP</span></a></li><li data-p="intake"><a href="request-intake.html">Requests<span class="sr">: Media request triage</span></a></li></ul></nav></div>
+    <div class="case-words">
+      <h1>Video quality checker</h1>
+      <p class="lead">Code checks a video file for black picture, frozen picture, bad sound and caption faults, and a person judges what depends on intent. AI's only part is to explain each finding in plain words.</p>
+      <p class="case-go"><a class="btn" href="#checker-miss">See the one it missed</a></p>
+    </div>
+    <ul class="skills" role="list" aria-label="What it uses"><li>Video and audio</li><li>Scored on a test set</li><li>Claude</li><li>Python</li><li>FFmpeg</li></ul>
+    </div>
+    <div class="case-monitor" data-broke="#checker-broke">
+      <div class="art" data-art="checker" data-place="case" data-fault="Took a lost picture for a fade" data-state="Still open" aria-hidden="true"></div>
+    </div>
+    <dl class="minute">
+    <div><dt>The problem</dt><dd>A black screen can be a fault, or a fade the editor wanted. Simple detectors flag both, so someone has to check every alarm.</dd></div>
+    <div><dt>What it does</dt><dd>Code measures the picture, the sound and the captions. Each finding gets one of three labels: fault, person decides, or note.</dd></div>
+    <div class="result"><dt>Result</dt><dd><span class="count" style="--n:23;--of:26" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u></span>On 44 test clips kept sealed until the end, it caught <b class="fig">23 of 26</b> faults and raised 7 false alarms. All 4 judgment calls went to a person, plus one that didn't need to.</dd></div>
+    <div class="wrong"><dt>Still open</dt><dd>It's a prototype. Every test clip is computer generated, and it has never been run on real footage.</dd></div>
+    </dl>
+  </div>
+</section>
+<nav class="jump" aria-label="On this page"><ol><li><a href="#checker-top">Summary</a></li><li><a href="#checker-how">How it works</a></li><li><a href="#checker-miss">The miss</a></li><li><a href="#checker-results">Results</a></li><li><a href="#checker-broke">What broke</a></li><li><a href="#checker-open">Unfinished</a></li></ol></nav>
+
+<section class="part sec-how" id="checker-how" data-name="How it works">
+  <div class="wrap">
+    <h2>Code decides, and the AI only explains</h2>
+    <p class="lead">I didn't want a model guessing whether a picture is black. FFmpeg can measure that. The model's only job is to turn a measurement into a sentence a person can act on.</p>
+    <figure class="flow" data-flow data-fail="1">
+      <ol class="steps" role="list">
+        <li class="step code"><span class="who">Code</span><b>Measure</b><span class="say">FFmpeg reads the brightness and movement of every frame, the loudness of the sound and the caption timing.</span></li>
+        <li class="step code"><span class="who">Code</span><b>Decide</b><span class="say">Rules turn the measurements into fault, person decides, or note.</span></li>
+        <li class="step ai"><span class="who">AI model</span><b>Explain</b><span class="say">The model rewrites each finding in plain words. It never sees the video.</span></li>
+        <li class="step code"><span class="who">Code</span><b>Check the words</b><span class="say">An explanation with a number nobody measured is thrown out, and the model has to try again.</span></li>
+        <li class="step me"><span class="who">Person</span><b>Judge the rest</b><span class="say">A person rules on what depends on intent, like a long still shot.</span></li>
+      </ol>
+      <figcaption>A file that can't be read goes to a failed folder with the reason beside it. Both broken test files ended up there.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="part sec-miss" id="checker-miss" data-name="The miss">
+  <div class="wrap">
+    <h2>The fault it missed by a hair</h2>
+    <div class="beside">
+    <figure class="chart">
+      <h3>Brightness in the second before the picture was lost</h3>
+      <p class="sub">Average brightness of each frame, from 16 (black) to 235 (white). Test clip S04.</p>
+      <div data-fade></div>
+      <figcaption>Engineers call this average picture level. For comparison, from the practice clips: a plain lost picture fell 99.8% in one frame, and a deliberate fade fell 4.3% at most.</figcaption>
+      <details><summary>See the numbers</summary><p>Frame by frame: 156.3, 155.9, 155.0, 153.4, 151.0, 147.8, 143.9, 139.3, 134.2, 128.7, 123.0, 117.2, 111.4, 105.9, 100.7, 96.1, 92.2, 89.0, 86.5, 84.8, 84.0, 83.7, 84.1, 84.9, 85.9, then 16.0. Before rounding, the whole fall is 140.25 and the last step is 69.92, which is 49.85% of it.</p></details>
+    </figure>
+    <div class="stack">
+    <p>To tell a lost picture from a fade, the checker looks at how the screen went dark. If one single frame accounts for at least half of the fall, the picture was lost. In this clip the scene was already dimming by itself, so that last step came to 49.85%.</p>
+    <p>Moving the limit to 49% would hide the problem. The rule is asking the wrong question. The sound check had the same mistake and got a better question in practice: how loud was it just before? The picture check needs the same one. It isn't fixed yet, because these clips showed me the answer and can't fairly test it.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="part sec-results" id="checker-results" data-name="Results">
+  <div class="wrap">
+    <h2>Under a third of the false alarms, at the price of two catches</h2>
+    <p class="lead">FFmpeg has its own detectors for black, freeze and silence. I ran them on the same sealed clips, once at their default settings and once with the same minimum lengths this checker uses.</p>
+    <div class="pair">
+      <figure class="chart">
+        <h3>Faults caught, out of 13</h3>
+        <p class="sub">One block is one fault. Empty blocks were missed.</p>
+        <div class="bars">
+          <div class="row"><span>This checker</span><div class="bar" style="--n:10;--of:13;--max:13"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u><span>10 of 13</span></div></div>
+          <div class="row"><span>FFmpeg, same limits</span><div class="bar alt" style="--n:12;--of:13;--max:13"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><span>12 of 13</span></div></div>
+          <div class="row"><span>FFmpeg, default</span><div class="bar alt" style="--n:6;--of:13;--max:13"><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u><u></u><u></u><u></u><u></u><span>6 of 13</span></div></div>
+        </div>
+      </figure>
+      <figure class="chart">
+        <h3>False alarms</h3>
+        <p class="sub">One block is one alarm. Fewer is better.</p>
+        <div class="bars">
+          <div class="row"><span>This checker</span><div class="bar" style="--n:7;--of:7;--max:23"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>7</span></div></div>
+          <div class="row"><span>FFmpeg, same limits</span><div class="bar alt" style="--n:23;--of:23;--max:23"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>23</span></div></div>
+          <div class="row"><span>FFmpeg, default</span><div class="bar alt" style="--n:12;--of:12;--max:23"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>12</span></div></div>
+        </div>
+      </figure>
+    </div>
+    <p>This compares only the 13 faults that have a start and an end: black, frozen or silent stretches. The checker doesn't measure better than FFmpeg. It uses FFmpeg. What it adds is the decision.</p>
+    <p>A 20 second clip at 640 by 360 takes about 0.7 seconds to check on one desktop PC.</p>
+    <h3>The AI's explanations</h3>
+    <div class="pair">
+      <figure class="chart">
+        <p class="sub">On the same sealed clips, 29 files needed an explanation. One block is one file.</p>
+        <div class="bars">
+          <div class="row"><span>Passed the number check</span><div class="bar" style="--n:29;--of:29;--max:29"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>29 of 29</span></div></div>
+          <div class="row"><span>On the first try</span><div class="bar alt" style="--n:26;--of:29;--max:29"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u><span>26 of 29</span></div></div>
+        </div>
+      </figure>
+      <div class="stack">
+        <p>Two of the 35 findings they cover are explained in a misleading way. The 7 false alarms are explained as clearly as the real faults, so a good explanation doesn't make a finding right.</p>
+        <p>The model costs $0.000135 a file, or about 14 cents for 1,000 short clips. With the explanation, a file takes about 2 seconds, and the slowest took 9.</p>
+      </div>
+    </div>
+    <details>
+      <summary>See every miss on the sealed clips</summary>
+      <table class="plain">
+        <thead><tr><th scope="col">Clip</th><th scope="col">What happened</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Dimming scene</th><td>Missed. The picture was lost while the scene was already going dark.</td></tr>
+          <tr><th scope="row">Logo on black</th><td>Missed. The picture was lost but a logo stayed up, so it looked like a title card.</td></tr>
+          <tr><th scope="row">Freeze</th><td>Missed, with one false alarm. It found the freeze and reported the end half a second early.</td></tr>
+          <tr><th scope="row">Very slow zoom</th><td>Three false alarms. After compression, most of its frames really are identical.</td></tr>
+          <tr><th scope="row">Two title cards</th><td>One false alarm each. Cards that fade in were called frozen.</td></tr>
+          <tr><th scope="row">Deliberate freeze</th><td>One false alarm. The pixels are the same as in a real freeze.</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+</section>
+
+<section class="part sec-broke" id="checker-broke" data-name="What broke">
+  <div class="wrap">
+    <h2>What broke</h2>
+    <table class="faults">
+      <thead><tr><th scope="col">Problem</th><th scope="col">What happened</th><th scope="col">What changed</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A slow zoom looked frozen</th><td data-l="What happened">One clip with a very slow zoom set off three of the seven false alarms.</td><td data-l="What changed"><span class="tag-open">Not fixed</span> Nothing yet.</td></tr>
+        <tr><th scope="row">Lost sound in a quiet moment got through</th><td data-l="What happened">In a practice clip, the sound dropped out during a pause in speech, so it looked like a fade.</td><td data-l="What changed">The rule now asks whether the sound just before the gap was clearly above silence.</td></tr>
+        <tr><th scope="row">The AI said a freeze wasn't planned</th><td data-l="What happened">In a practice run, every number in the explanation was right, so the check let it through. But nothing had measured what anyone planned.</td><td data-l="What changed">The model's instructions now say what a fault doesn't prove, and the next practice run had no claim like it. Code still can't catch a wrong claim with no number in it.</td></tr>
+        <tr><th scope="row">A clip had a fault nobody planted</th><td data-l="What happened">One caption was made too long on purpose. The checker also said it went by too fast to read, and it was right.</td><td data-l="What changed">The clip was fixed, not the answer key.</td></tr>
+        <tr><th scope="row">A deliberate freeze raised an alarm</th><td data-l="What happened">One clip held a picture on purpose, and the checker called it a fault.</td><td data-l="What changed"><span class="tag-open">Not fixed</span> Nothing yet. Whether a freeze is meant may always need a person.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="part sec-open" id="checker-open" data-name="Unfinished">
+  <div class="wrap duo">
+    <div>
+      <h2>What isn't finished</h2>
+      <ul role="list">
+        <li>All 82 clips are generated. I haven't tried it on real footage.</li>
+        <li>Claude Code read and judged the explanations. No person has scored them yet.</li>
+        <li>The model isn't told how long the file is, so it called one file silent for "the first 20 seconds" when the whole file was.</li>
+        <li>The same tool wrote the clips and the checker, so "sealed" means kept out of tuning, not blind.</li>
+        <li>The code isn't on GitHub yet.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>My part</h2>
+      <p>I gave Claude Code a brief with the rules in it. Code measures, and the AI never invents a measurement. The answer key comes before the checker. One set stays sealed until the fixes are in, and every miss gets listed. Claude Code wrote the checker, the clips and the key from that.</p>
+      <p>Built with Python, FFmpeg and Claude Haiku 5.5. The loudness limits come from EBU R 128, and the caption limits from Netflix's public timed text guides.</p>
+    </div>
+  </div>
+</section>
+<section class="ask-me"><div class="wrap">
+  <h2>Questions about this one?</h2>
+  <p><a class="btn" href="index.html#contact">Get in touch</a> <a class="btn quiet" href="https://www.linkedin.com/in/mario-moreno-a219399b">LinkedIn</a></p>
+</div></section>
+<nav class="next" aria-label="More projects"><div class="wrap">
+  <a class="onward" data-p="sop" href="sop-search.html"><span>Next project</span> <b>SOP search assistant over MCP</b></a>
+  <a class="before" href="triage-agent.html"><span>Previous project: Fallback triage agent</span></a>
+  <a class="all" href="index.html#work">All four projects</a>
+</div></nav>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>Every row, request, title and ID here is invented. The kinds of problems come from operations work, and the views are mine.</p>
+</div></footer>
+</div>
+</body>
+</html>

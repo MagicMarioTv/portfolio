@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06131f">
+<title>SOP search assistant over MCP | Mario Moreno</title>
+<meta name="description" content="A search tool that lets an AI assistant answer from operating procedures and name its source, without quoting a procedure that has been retired. Built with n8n, Qdrant and MCP.">
+<meta property="og:title" content="SOP search assistant over MCP | Mario Moreno">
+<meta property="og:description" content="A search tool that lets an AI assistant answer from operating procedures and name its source, without quoting a procedure that has been retired. Built with n8n, Qdrant and MCP.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mario Moreno">
+<link rel="canonical" href="https://mariomoreno.dev/sop-search.html">
+<meta property="og:url" content="https://mariomoreno.dev/sop-search.html">
+<meta property="og:image" content="https://mariomoreno.dev/share/sop-search.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+document.documentElement.classList.add("js");
+try { if (localStorage.getItem("still")) document.documentElement.dataset.still = ""; } catch {}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/city-wide-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/city-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*.pdf"}}]}, "eagerness": "moderate"}]}
+</script>
+</head>
+<body>
+<div class="page case" id="sop-search" data-p="sop" data-title="SOP search assistant over MCP | Mario Moreno">
+<header class="top"><a class="skip" href="#main">Skip to the content</a>
+  <div class="wrap bar">
+    <a class="me" href="index.html">Mario Moreno</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sop-search">Menu</button>
+    <nav class="menu" id="menu-sop-search" aria-label="Site"><ul class="menu-main">
+      <li><a href="index.html#work">Projects</a><ul class="menu-projects"><li><a href="triage-agent.html">Fallback triage agent</a></li><li><a href="video-checker.html">Video quality checker</a></li><li><a href="sop-search.html" aria-current="page">SOP search assistant over MCP</a></li><li><a href="request-intake.html">Media request triage</a></li></ul></li>
+      <li><a href="index.html#how">How I build</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><button class="motion" type="button">Pause motion</button></li>
+      <li class="menu-contact"><a href="index.html#contact">Get in touch</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+<section class="case-hero" id="sop-top">
+  <div class="wrap">
+    <div class="case-left">
+    <div class="crumbs"><p><a href="index.html#work">All projects</a> <span>Project 3 of 4</span></p><nav class="case-keys" aria-label="The four projects"><ul><li data-p="triage"><a href="triage-agent.html">Triage<span class="sr">: Fallback triage agent</span></a></li><li data-p="checker"><a href="video-checker.html">Checker<span class="sr">: Video quality checker</span></a></li><li data-p="sop"><a href="sop-search.html" aria-current="page">SOP<span class="sr">: SOP search assistant over MCP</span></a></li><li data-p="intake"><a href="request-intake.html">Requests<span class="sr">: Media request triage</span></a></li></ul></nav></div>
+    <div class="case-words">
+      <h1>SOP search assistant over MCP</h1>
+      <p class="lead">It lets an AI assistant search a team's standard operating procedures and answer with the source, without quoting a procedure that has been retired.</p>
+      <p class="case-go"><a class="btn" href="https://www.loom.com/share/1404deec8dd842cebafd55f93ed1f014">Watch the walkthrough, 4:37</a> <a class="btn quiet" href="https://github.com/MagicMarioTv/n8n-automations/tree/main/w10-sop-assistant-mcp">Read the code</a></p>
+    </div>
+    <ul class="skills" role="list" aria-label="What it uses"><li>Scored on a test set</li><li>Claude</li><li>MCP</li><li>n8n</li><li>Qdrant</li></ul>
+    </div>
+    <div class="case-monitor" data-broke="#sop-broke">
+      <div class="art" data-art="sop" data-place="case" data-fault="Quoted a retired procedure as current" data-state="Fixed" aria-hidden="true"></div>
+    </div>
+    <dl class="minute">
+    <div><dt>The problem</dt><dd>Procedures get replaced, but the old copy often stays in the folder. A search that can't tell them apart will quote either one.</dd></div>
+    <div><dt>What it does</dt><dd>It marks every passage as current, replaced or unknown, leaves replaced ones out, and offers the search as one tool that an approved AI assistant can call.</dd></div>
+    <div class="result"><dt>Result</dt><dd><span class="count" style="--n:18;--of:20" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u></span>In its own chat version, <b class="fig">18 of 20</b> test questions right on both the answer and the source, at $0.0044 a question.</dd></div>
+    <div class="wrong"><dt>Still open</dt><dd>I haven't scored it through other assistants yet, and it has only ten short, invented procedures behind it.</dd></div>
+    </dl>
+  </div>
+</section>
+<nav class="jump" aria-label="On this page"><ol><li><a href="#sop-top">Summary</a></li><li><a href="#sop-how">How it works</a></li><li><a href="#sop-results">Results</a></li><li><a href="#sop-broke">What broke</a></li><li><a href="#sop-open">Unfinished</a></li></ol></nav>
+
+<section class="part sec-how" id="sop-how" data-name="How it works">
+  <div class="wrap">
+    <h2>The mistake that shaped it</h2>
+    <div class="stack">
+      <p>The test library holds two versions of one procedure on purpose. The current one says a quality hold must clear in 24 hours. The retired one says 48.</p>
+      <p>The first version of the assistant answered 48, and called the current rule "the previous version". It even named its sources. The reason was simple: only the top of each document says which version it is, and the search returns pieces, not whole documents.</p>
+      <p>So each piece now carries its own status. I asked the same question in three fresh chats, and all three said 24.</p>
+    </div>
+    <figure class="flow" data-flow>
+      <ol class="steps" role="list">
+        <li class="step code"><span class="who">Code</span><b>Split and stamp</b><span class="say">Each procedure is cut into passages. Every passage carries its file name, version and status.</span></li>
+        <li class="step me"><span class="who">Person</span><b>Ask</b><span class="say">Someone asks a question in plain words.</span></li>
+        <li class="step code"><span class="who">Code</span><b>Search</b><span class="say">The four closest passages come back. Replaced ones are filtered out first.</span></li>
+        <li class="step ai"><span class="who">AI model</span><b>Answer</b><span class="say">The assistant answers from those passages only, and names the file each fact came from.</span></li>
+        <li class="step me"><span class="who">Person</span><b>Check the source</b><span class="say">The person can open the file it names.</span></li>
+      </ol>
+      <figcaption>Assistants reach the search through MCP, a standard way for AI models to use outside tools. The tool can only read, and it needs a password.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="part sec-results" id="sop-results" data-name="Results">
+  <div class="wrap">
+    <h2>Twenty questions, run four times</h2>
+    <p class="lead">Claude drafted the questions, and I reviewed them and the expected answers by hand before scoring anything. An answer only counts if it also names the right file.</p>
+    <div class="beside">
+    <div class="scroll">
+    <table class="plain">
+      <thead><tr><th scope="col">Run</th><th scope="col">Answer right</th><th scope="col">Source right</th><th scope="col">Both right</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">September 29</th><td class="n">18</td><td class="n">18</td><td class="n">18</td></tr>
+        <tr><th scope="row">October 3, replaced ones filtered</th><td class="n">19</td><td class="n">18</td><td class="n">18</td></tr>
+        <tr><th scope="row">October 9</th><td class="n">20</td><td class="n">18</td><td class="n">18</td></tr>
+        <tr><th scope="row">October 10, final</th><td class="n">20</td><td class="n">18</td><td class="n">18</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="stack">
+      <p>The headline number didn't move. One answer really improved once retired passages were out of the way. The other gained its point mostly by using the exact term the key looks for. Both still name an incomplete source, and I left the key as it was written.</p>
+      <p>These scores are for the chat version. When another assistant calls the search, the quality also depends on how that assistant words its searches. One needed three tries to find what it was after.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="part sec-broke" id="sop-broke" data-name="What broke">
+  <div class="wrap">
+    <h2>What broke</h2>
+    <table class="faults">
+      <thead><tr><th scope="col">Problem</th><th scope="col">What happened</th><th scope="col">What changed</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Updating emptied the library</th><td data-l="What happened">Loading new procedures wiped the old ones first. Of 10 searches made during an update, 4 came back empty or failed.</td><td data-l="What changed">New passages go in before the old ones come out. Two later updates had 0 failures in 9 searches each.</td></tr>
+        <tr><th scope="row">A test run passed by asking nothing</th><td data-l="What happened">The questions are numbered Q01, and I started the run with Q1. It matched nothing and finished cleanly.</td><td data-l="What changed"><span class="tag-open">Not fixed</span> Nothing in the script. The lesson: a run that asks nothing looks exactly like success, so check the count.</td></tr>
+        <tr><th scope="row">A quick run overwrote my baseline</th><td data-l="What happened">A test of a few questions saved over the September scores. The copy in version control was safe.</td><td data-l="What changed">Every run writes its own file.</td></tr>
+        <tr><th scope="row">More results made it worse</th><td data-l="What happened">On two questions I tried six passages instead of four. It read about a fifth to a quarter more text, and one answer named worse sources.</td><td data-l="What changed">It stayed at four.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="part sec-open" id="sop-open" data-name="Unfinished">
+  <div class="wrap duo">
+    <div>
+      <h2>What isn't finished</h2>
+      <ul role="list">
+        <li>Twenty questions and ten short documents are a small test.</li>
+        <li>Every assistant shares one password, so I can't tell who asked or cut off just one.</li>
+        <li>A search with no good match still returns four passages, and doesn't say that they're weak.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>My part</h2>
+      <p>I reviewed the test questions and answers by hand, chose which fixes to keep, checked the results and recorded the walkthrough. Claude Code wrote the workflow files, the scoring scripts and the first draft of the questions.</p>
+      <p>Built with n8n (a workflow automation tool), Qdrant (a search database), Claude Haiku 4.5, OpenAI embeddings and Langfuse, which records each run.</p>
+      <ul role="list">
+        <li><a href="https://www.loom.com/share/1404deec8dd842cebafd55f93ed1f014">Watch the walkthrough</a> (4 minutes 37)</li>
+        <li><a href="https://github.com/MagicMarioTv/n8n-automations/tree/main/w10-sop-assistant-mcp">Read the full write-up and code</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="ask-me"><div class="wrap">
+  <h2>Questions about this one?</h2>
+  <p><a class="btn" href="index.html#contact">Get in touch</a> <a class="btn quiet" href="https://www.linkedin.com/in/mario-moreno-a219399b">LinkedIn</a></p>
+</div></section>
+<nav class="next" aria-label="More projects"><div class="wrap">
+  <a class="onward" data-p="intake" href="request-intake.html"><span>Next project</span> <b>Media request triage</b></a>
+  <a class="before" href="video-checker.html"><span>Previous project: Video quality checker</span></a>
+  <a class="all" href="index.html#work">All four projects</a>
+</div></nav>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>Every row, request, title and ID here is invented. The kinds of problems come from operations work, and the views are mine.</p>
+</div></footer>
+</div>
+</body>
+</html>
