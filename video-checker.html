@@ -57,7 +57,7 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
     <ul class="skills" role="list" aria-label="What it uses"><li>Video and audio</li><li>Scored on a test set</li><li>Claude</li><li>Python</li><li>FFmpeg</li></ul>
     </div>
     <div class="case-monitor" data-broke="#checker-broke">
-      <div class="art" data-art="checker" data-place="case" data-fault="Took a lost picture for a fade" data-state="Still open" aria-hidden="true"></div>
+      <div class="art" data-art="checker" data-place="case" data-fault="Took a lost picture for a fade" data-state="Changed December 28, not scored yet" aria-hidden="true"></div>
     </div>
     <dl class="minute">
     <div><dt>The problem</dt><dd>A black screen can be a fault, or a fade the editor wanted. Simple detectors flag both, so someone has to check every alarm.</dd></div>
@@ -99,7 +99,7 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
     </figure>
     <div class="stack">
     <p>To tell a lost picture from a fade, the checker looks at how the screen went dark. If one single frame accounts for at least half of the fall, the picture was lost. In this clip the scene was already dimming by itself, so that last step came to 49.85%.</p>
-    <p>Moving the limit to 49% would hide the problem. The rule is asking the wrong question. The sound check had the same mistake and got a better question in practice: how loud was it just before? The picture check needs the same one. It isn't fixed yet, because these clips showed me the answer and can't fairly test it.</p>
+    <p>Moving the limit to 49% would have hidden the problem. The rule was asking the wrong question. The sound check had the same mistake and got a better question in practice: how loud was it just before? The picture check got one on December 28, 2026. It now also compares the last drop with each drop before it, because in a fade they're all about the same size. It hasn't been scored on new sealed clips yet, and these clips can't fairly test it, because they showed me the answer.</p>
     </div>
     </div>
   </div>
