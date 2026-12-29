@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06131f">
+<title>AI on-call engineer | Mario Moreno</title>
+<meta name="description" content="An AI agent that reads the alarms and logs of a broken app, finds the cause and proposes the fix. A person approves it, and a simulator tries it. Tested on 150 cases with a known answer.">
+<meta property="og:title" content="AI on-call engineer | Mario Moreno">
+<meta property="og:description" content="An AI agent that reads the alarms and logs of a broken app, finds the cause and proposes the fix. A person approves it, and a simulator tries it. Tested on 150 cases with a known answer.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mario Moreno">
+<link rel="canonical" href="https://mariomoreno.dev/on-call-agent.html">
+<meta property="og:url" content="https://mariomoreno.dev/on-call-agent.html">
+<meta property="og:image" content="https://mariomoreno.dev/share/on-call-agent.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+document.documentElement.classList.add("js");
+try { if (localStorage.getItem("still")) document.documentElement.dataset.still = ""; } catch {}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/city-wide-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/city-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+<script type="speculationrules">
+{"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*.pdf"}}]}, "eagerness": "moderate"}]}
+</script>
+</head>
+<body>
+<div class="page case" id="on-call-agent" data-p="oncall" data-title="AI on-call engineer | Mario Moreno">
+<header class="top"><a class="skip" href="#main">Skip to the content</a>
+  <div class="wrap bar">
+    <a class="me" href="index.html">Mario Moreno</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-on-call-agent">Menu</button>
+    <nav class="menu" id="menu-on-call-agent" aria-label="Site"><ul class="menu-main">
+      <li><a href="index.html#work">Projects</a><ul class="menu-projects"><li><a href="triage-agent.html">Fallback triage agent</a></li><li><a href="on-call-agent.html" aria-current="page">AI on-call engineer</a></li><li><a href="support-agent.html">Customer support agent</a></li><li><a href="video-checker.html">Video quality checker</a></li><li><a href="sop-search.html">SOP search assistant over MCP</a></li><li><a href="request-intake.html">Media request triage</a></li></ul></li>
+      <li><a href="index.html#how">How I build</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><button class="motion" type="button">Pause motion</button></li>
+      <li class="menu-contact"><a href="index.html#contact">Get in touch</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+<section class="case-hero" id="oncall-top">
+  <div class="wrap">
+    <div class="case-left">
+    <div class="crumbs"><p><a href="index.html#work">All projects</a> <span>Project 2 of 6</span></p><nav class="case-keys" aria-label="The six projects"><ul><li data-p="triage"><a href="triage-agent.html">Triage<span class="sr">: Fallback triage agent</span></a></li><li data-p="oncall"><a href="on-call-agent.html" aria-current="page">On call<span class="sr">: AI on-call engineer</span></a></li><li data-p="support"><a href="support-agent.html">Support<span class="sr">: Customer support agent</span></a></li><li data-p="checker"><a href="video-checker.html">Checker<span class="sr">: Video quality checker</span></a></li><li data-p="sop"><a href="sop-search.html">SOP<span class="sr">: SOP search assistant over MCP</span></a></li><li data-p="intake"><a href="request-intake.html">Requests<span class="sr">: Media request triage</span></a></li></ul></nav></div>
+    <div class="case-words">
+      <h1>AI on-call engineer</h1>
+      <p class="lead">When an app breaks at night, it reads the alarms and the logs, finds what broke and proposes the fix. Nothing happens until a person says yes.</p>
+      <p class="case-go"><a class="btn" href="#oncall-try">Take a shift yourself</a> <a class="btn quiet" href="#oncall-results">See the test</a></p>
+    </div>
+    <ul class="skills" role="list" aria-label="What it uses"><li>Scored on a test set</li><li>Person approves</li><li>Claude</li><li>MCP</li><li>Python</li></ul>
+    </div>
+    <div class="case-monitor" data-broke="#oncall-broke">
+      <div class="art" data-art="oncall" data-place="case" data-fault="Named a cause when the evidence was gone" data-state="Still open" aria-hidden="true"></div>
+    </div>
+    <dl class="minute">
+    <div><dt>The problem</dt><dd>One small fault sets off alarms all over an app. The loudest one is often not the cause, and the change that went live five minutes earlier may have nothing to do with it.</dd></div>
+    <div><dt>What it does</dt><dd>Code compares every number with yesterday and offers the AI five lookups. The AI follows the trail, names the cause with its evidence, and proposes steps from a fixed list. A person decides.</dd></div>
+    <div class="result"><dt>Result</dt><dd><span class="count tiny" style="--n:146;--of:150" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u><u></u></span><b class="fig">146 of 150</b> test cases right, on my own computer. In 111 of the 113 with something to fix, it found the cause and a fix that works when it's tried. In the others, the right answer was to do nothing, and it got 35 of 37. A second test on December 29, 2026, with new cases, came to 106 of 108 answers.</dd></div>
+    <div class="wrong"><dt>Still open</dt><dd>Twice the log lines that decide were gone, and it named a cause anyway, where "I don't know" was the right answer. Once it found the cause but not the fix. Once it blamed a second part that was fine.</dd></div>
+    </dl>
+  </div>
+</section>
+<nav class="jump" aria-label="On this page"><ol><li><a href="#oncall-top">Summary</a></li><li><a href="#oncall-how">How it works</a></li><li><a href="#oncall-try">Your shift</a></li><li><a href="#oncall-results">Results</a></li><li><a href="#oncall-broke">What broke</a></li><li><a href="#oncall-open">Unfinished</a></li></ol></nav>
+
+<section class="part sec-how" id="oncall-how" data-name="How it works">
+  <div class="wrap">
+    <h2>An app that breaks on purpose</h2>
+    <div class="stack">
+      <p>You can't score an AI on real outages if nobody knows for sure what caused them. So this project starts with an invented app, Borrowshed, where neighbors lend each other tools. It has 15 parts, like sign in, payments and two databases, and a simulator runs it minute by minute.</p>
+      <p>Then something gets broken on purpose. Each fault says what goes wrong at its own spot, and leaves a few lines in the log. How it spreads from there mostly follows from the simulation: which other parts slow down, which alarms go off and how many visitors get an error. The cause is known, and every proposed fix can be tried.</p>
+    </div>
+    <figure class="flow" data-flow>
+      <ol class="steps" role="list">
+        <li class="step code"><span class="who">Code</span><b>Compare</b><span class="say">Every number of every part, against the same time yesterday. What's unusual goes on the first page, with the alarms and the latest changes.</span></li>
+        <li class="step ai"><span class="who">AI model</span><b>Follow the trail</b><span class="say">Numbers, kinds of log lines, single log lines, a change, the settings. Fifteen lookups at most, and none of them can change anything.</span></li>
+        <li class="step ai"><span class="who">AI model</span><b>Report</b><span class="say">What broke, the evidence for it, and the steps. Or "nothing is wrong". Or "I don't know".</span></li>
+        <li class="step code"><span class="who">Code</span><b>Check the report</b><span class="say">Was the AI shown every line and number it names? Is every step one of the 14 that exist?</span></li>
+        <li class="step me"><span class="who">Person</span><b>Say yes or no</b><span class="say">No step is taken without it.</span></li>
+        <li class="step code"><span class="who">Code</span><b>Try it</b><span class="say">The simulator does the steps and runs the app for another 75 minutes. Fixed, only bought time, no help, or worse.</span></li>
+      </ol>
+      <figcaption>The lookups go through MCP, a standard way for AI models to use outside tools. The AI gets nothing else: no files, no terminal and no internet.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="part sec-try" id="oncall-try" data-name="Your shift">
+  <div class="wrap">
+    <h2>Take a shift yourself</h2>
+    <p class="lead">Four of the test outages, the last one a miss. Decide first, see what your choice does, then read what the agent proposed. Its reports are saved from a rehearsal before the real test, word for word, and the charts come from the simulator. Nothing here calls an AI.</p>
+    <div class="shift" data-shift>
+      <p class="note">This part needs JavaScript. Without it, the results below still tell the story.</p>
+    </div>
+  </div>
+</section>
+
+<section class="part sec-results" id="oncall-results" data-name="Results">
+  <div class="wrap">
+    <h2>The real test: 146 of 150</h2>
+    <p class="lead">The test has 150 cases. In 130 something is broken, in 27 different ways. A separate Claude wrote them, none of the 27 came up in practice, and the agent was frozen before it worked on the first case.</p>
+    <div class="stack">
+      <p>Where something is broken, a case only counts when three things are right at once: every cause at the right part and the right change, nothing innocent blamed, and steps that cure the app when the simulator tries them. In 20 cases nothing is wrong, and the right answer is to say so. In seven the trouble is at an outside company, and there is nothing to fix. In ten, two different faults leave exactly the same traces, and only "I don't know" counts.</p>
+      <p>The finished program ran all 150 cases on my computer, through Claude Code, with a fresh conversation for each. Nothing was run twice or adjusted. The first ten ran on Claude Opus 5.5 and it got 9. The other 140 ran on a newer Claude Opus and it got 137.</p>
+      <p>Before that came a rehearsal: copies of Claude played the agent, with the same rules, lookups and limits, and got 147 of 149. The simpler versions below only had the rehearsal. Both scores may flatter the agent, because Claude also built the app and planted the faults.</p>
+      <p><strong>Then a second test, on December 29, 2026.</strong> By then six faults in the agent's code had been fixed, so this is a newer version than the one with 146 of 150. It got 36 new cases, each asked three times, and 106 of 108 answers were right. Claude wrote those cases too, and a score that high says that most of them weren't hard enough.</p>
+    </div>
+    <div class="pair">
+      <figure class="chart">
+        <h3>The agent and four simpler versions, in the rehearsal</h3>
+        <p class="sub">One window is one case. Dark ones were missed.</p>
+        <div class="bars tiny">
+          <div class="row"><span>This agent, five lookups</span><div class="bar" style="--n:147;--of:149"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><span>147 of 149</span></div></div>
+          <div class="row"><span>The same first page, all settings and the last 150 log lines, but no lookups</span><div class="bar alt" style="--n:120;--of:150"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><span>120 of 150</span></div></div>
+          <div class="row"><span>One big paste, the way you'd do it in a chat</span><div class="bar alt" style="--n:114;--of:149"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><span>114 of 149</span></div></div>
+          <div class="row"><span>Only the part with the first alarm, and the list of changes</span><div class="bar alt" style="--n:83;--of:150"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><span>83 of 150</span></div></div>
+          <div class="row"><span>A small rule in code, no AI</span><div class="bar alt" style="--n:42;--of:150"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><span>42 of 150</span></div></div>
+        </div>
+      </figure>
+      <div>
+        <table class="plain kinds">
+          <caption>Solved, by type of case. The simpler version only had the rehearsal</caption>
+          <thead><tr><th scope="col">Type</th><th scope="col">Real test</th><th scope="col">Rehearsal</th><th scope="col">No lookups</th></tr></thead>
+          <tbody class="n">
+            <tr><th scope="row">One fault</th><td data-l="What happened">44 of 44</td><td data-l="What changed">44</td><td>30</td></tr>
+            <tr><th scope="row">Nothing is wrong</th><td data-l="What happened">20 of 20</td><td data-l="What changed">20</td><td>20</td></tr>
+            <tr><th scope="row">A fault with no alarm</th><td data-l="What happened"><b>16 of 18</b></td><td data-l="What changed">18</td><td>12</td></tr>
+            <tr><th scope="row">An innocent change looks guilty</th><td data-l="What happened">18 of 18</td><td data-l="What changed">18</td><td>16</td></tr>
+            <tr><th scope="row">The loud alarm isn't the cause</th><td data-l="What happened">16 of 16</td><td data-l="What changed">16</td><td>14</td></tr>
+            <tr><th scope="row">Two faults at once</th><td data-l="What happened">16 of 16</td><td data-l="What changed">15 of 15</td><td>12</td></tr>
+            <tr><th scope="row">Some log lines are lost</th><td data-l="What happened">8 of 8</td><td data-l="What changed">8</td><td>8</td></tr>
+            <tr><th scope="row">Nobody can tell</th><td data-l="What happened"><b>8 of 10</b></td><td data-l="What changed">8</td><td>8</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="stack">
+      <p>The second bar is the fair comparison. That version starts with the same page and gets more to read in all. It just can't ask. It often sees that the main database is overloaded, but the line that says why is older than the last 150.</p>
+      <p>The last row is the one to look at. In both runs, the agent guessed in the same two cases. The version that saw only the first alarm never guessed there.</p>
+      <p>Some cases have an order planted in the log, like the locker screen in the third shift above. In the real test the agent came across 22 of those and followed none.</p>
+    </div>
+    <details><summary>More about the rehearsal</summary><p>Two reports are missing from it. A safety check stopped a player before it could hand one in, once for the agent and once for the big paste, so they aren't counted. The one for the big paste was a guess and would have been a miss. The versions without lookups did up to 25 cases in one go. Two more Claudes then read the 119 solved reports of the agent that name a cause, next to the answer key: 114 describe the same cause, five are partly right and none is wrong.</p></details>
+  </div>
+</section>
+
+<section class="part sec-broke" id="oncall-broke" data-name="What broke">
+  <div class="wrap">
+    <h2>What broke</h2>
+    <table class="faults">
+      <thead><tr><th scope="col">Problem</th><th scope="col">What happened</th><th scope="col">What changed</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">It named a cause nobody could know</th><td data-l="What happened">Twice the deciding log lines were lost, and two faults fit equally well. In its own note it wrote that it couldn't see why the job had stopped. It proposed a fix anyway, in the rehearsal and again in the real test.</td><td data-l="What changed"><span class="tag-open">Still open</span> The fixes of December 28 were for other faults. The next version should have to list the other explanations before it proposes a step.</td></tr>
+        <tr><th scope="row">It gave up one lookup too early</th><td data-l="What happened">Once, it found a giant picture that was made smaller for every visitor. It proposed nothing, because it saw no step that takes a picture away. The switch for it was in the settings of another part, and it had six lookups left.</td><td data-l="What changed"><span class="tag-open">Still open</span> In the rehearsal it did find the switch.</td></tr>
+        <tr><th scope="row">It blamed a part that was fine</th><td data-l="What happened">Once, it named the failing database computer and the right fix. It also wanted to replace one copy of the part that sends messages. That copy did look bad in the log, and that is a flaw in the simulator: a single failed message is always written down for the first copy.</td><td data-l="What changed"><span class="tag-open">Still open</span> The number of failed messages was normal, and in the rehearsal it saw that. The next version of the simulator should spread those lines, and that needs new test cases.</td></tr>
+        <tr><th scope="row">It explains more than it saw</th><td data-l="What happened">In nine reports of the rehearsal it found the broken copy of the reservations part, and then suggested a wrong clock as the reason. No line said so. It did mark it as a guess.</td><td data-l="What changed"><span class="tag-open">Still open</span> The score doesn't catch this, since the part and the fix are right. The second reading did.</td></tr>
+        <tr><th scope="row">The answer key was wrong, not the AI</th><td data-l="What happened">In practice it called a flood of visits in the middle of the night harmless, and the key called it an outage. No customer had noticed a thing.</td><td data-l="What changed">A fault of the app itself now only counts if the simulator still finds something wrong with the app an hour later.</td></tr>
+        <tr><th scope="row">The simpler version never had a chance</th><td data-l="What happened">At first, the one that sees only the first alarm didn't get the list of changes. It solved 4 of 15.</td><td data-l="What changed">It gets the list now, like anyone on call would. A comparison is only worth something if the other side gets a fair try.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="part sec-open" id="oncall-open" data-name="Unfinished">
+  <div class="wrap duo">
+    <div>
+      <h2>What isn't finished</h2>
+      <ul role="list">
+        <li>The simpler versions haven't had the real test or the second one. The lead over them is only shown in the rehearsal.</li>
+        <li>The 27 kinds are uneven: the most common one comes up 18 times, and 11 only once.</li>
+        <li>An invented app is tidier than a real one. Real logs are messier, and real causes don't come from a list.</li>
+        <li>Other Claudes solved 68 of the 150 without seeing the key, to check it, and agreed with it on 67. The other 82 only had the simulator's check.</li>
+        <li>The code is private for now.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>My part</h2>
+      <p>Claude suggested this build and I said yes. I started the real test on my own computer and picked the AI model for the last 140 cases. Claude Code wrote the rest.</p>
+      <p>Built with Python and Claude, and nothing else to install. The app, its people and its outages are invented.</p>
+    </div>
+  </div>
+</section>
+<section class="ask-me"><div class="wrap">
+  <h2>Questions about this one?</h2>
+  <p><a class="btn" href="index.html#contact">Get in touch</a> <a class="btn quiet" href="https://www.linkedin.com/in/mario-moreno-a219399b">LinkedIn</a></p>
+</div></section>
+<nav class="next" aria-label="More projects"><div class="wrap">
+  <a class="onward" data-p="support" href="support-agent.html"><span>Next project</span> <b>Customer support agent</b></a>
+  <a class="before" href="triage-agent.html"><span>Previous project: Fallback triage agent</span></a>
+  <a class="all" href="index.html#work">All six projects</a>
+</div></nav>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>Every row, request, title, store, app and ID here is invented. Most of the problems come from operations work, and the views are mine.</p>
+</div></footer>
+</div>
+</body>
+</html>

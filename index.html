@@ -36,7 +36,7 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
     <a class="me" href="index.html">Mario Moreno</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-index">Menu</button>
     <nav class="menu" id="menu-index" aria-label="Site"><ul class="menu-main">
-      <li><a href="index.html#work">Projects</a><ul class="menu-projects"><li><a href="triage-agent.html">Fallback triage agent</a></li><li><a href="video-checker.html">Video quality checker</a></li><li><a href="sop-search.html">SOP search assistant over MCP</a></li><li><a href="request-intake.html">Media request triage</a></li></ul></li>
+      <li><a href="index.html#work">Projects</a><ul class="menu-projects"><li><a href="triage-agent.html">Fallback triage agent</a></li><li><a href="on-call-agent.html">AI on-call engineer</a></li><li><a href="support-agent.html">Customer support agent</a></li><li><a href="video-checker.html">Video quality checker</a></li><li><a href="sop-search.html">SOP search assistant over MCP</a></li><li><a href="request-intake.html">Media request triage</a></li></ul></li>
       <li><a href="index.html#how">How I build</a></li>
       <li><a href="index.html#about">About</a></li>
       <li><button class="motion" type="button">Pause motion</button></li>
@@ -52,7 +52,7 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
   </div>
   <div class="hero-more">
     <p>I'm Mario Moreno. Every project here shows what the AI does, what a person decides, how I tested it and what's still wrong with it.</p>
-    <p class="hero-go"><a class="btn" href="#work">See the four projects</a> <a class="btn quiet" href="Mario_Moreno_Resume.pdf">Résumé<span class="sr"> (PDF)</span></a> <a class="btn quiet" href="#contact">Get in touch</a></p>
+    <p class="hero-go"><a class="btn" href="#work">See the six projects</a> <a class="btn quiet" href="Mario_Moreno_Resume.pdf">Résumé<span class="sr"> (PDF)</span></a> <a class="btn quiet" href="#contact">Get in touch</a></p>
   </div>
   <div class="desk" data-desk></div>
 </section>
@@ -60,7 +60,7 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
 <section class="work" id="work">
   <div class="wrap">
     <div class="work-head">
-      <h2>Four AI projects, with what went wrong in each</h2>
+      <h2>Six AI projects, with what went wrong in each</h2>
       <p class="lead">Every lit window is a test it passed, and every dark one is a miss.</p>
     </div>
     <ol class="projects" role="list">
@@ -74,6 +74,29 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
         <ul class="tools" aria-label="Built with"><li>Claude</li><li>MCP</li><li>n8n</li><li>Python</li><li>AWS</li><li>Slack</li></ul>
         <p class="go"><a href="triage-agent.html">Open the case study<span class="sr">: Fallback triage agent</span></a> <a href="https://www.loom.com/share/b1785b21e0cb4baf925a319a48563529">Watch it, 4:21</a> <a href="triage-agent.html#triage-try">Make the call yourself</a></p>
       </li>
+      <li class="project" data-p="oncall">
+        <div class="art" data-art="oncall" data-place="card" aria-hidden="true"></div>
+        <h3><a href="on-call-agent.html">AI on-call engineer</a></h3>
+        <p class="state">Test build</p>
+        <p class="what">Reads the alarms and logs of a broken app, follows the trail to the cause and proposes the fix. Nothing happens until a person says yes.</p>
+        <p class="result"><b class="fig">146 of 150</b> test cases right, then 106 of 108 answers in a second test. The app and its outages are invented, so every cause is known and every fix can be tried.</p>
+        <p class="wrong is-open"><span>What went wrong</span> <b>Named a cause when the evidence was gone.</b> <span class="fault-state is-open">Still open</span></p>
+        <ul class="tools" aria-label="Built with"><li>Claude</li><li>Claude Code</li><li>MCP</li><li>Python</li></ul>
+        <p class="go"><a href="on-call-agent.html">Open the case study<span class="sr">: AI on-call engineer</span></a> <a href="on-call-agent.html#oncall-try">Take a shift yourself</a></p>
+      </li>
+      <li class="project" data-p="support">
+        <div class="art" data-art="support" data-place="card" aria-hidden="true"></div>
+        <h3><a href="support-agent.html">Customer support agent</a></h3>
+        <p class="state">Test build</p>
+        <p class="what">Answers the customers of an invented online store. The AI talks, code decides about the money, and a person gets what the rules don't cover.</p>
+        <p class="result"><b class="fig">44 of 48</b> made-up customers got what the rules say. A simple version without the locks got 44 too. In a later test, 114 of 123 answers were right.</p>
+        <p class="wrong is-open"><span>What went wrong</span> <b>Turned honest customers away.</b> <span class="fault-state is-open">Still open</span></p>
+        <ul class="tools" aria-label="Built with"><li>Claude</li><li>Claude Code</li><li>MCP</li><li>Python</li></ul>
+        <p class="go"><a href="support-agent.html">Open the case study<span class="sr">: Customer support agent</span></a> <a href="support-agent.html#support-try">Make the call yourself</a></p>
+      </li>
+    </ol>
+    <h3 class="earlier">Three more</h3>
+    <ol class="projects small" role="list">
       <li class="project" data-p="checker">
         <div class="art" data-art="checker" data-place="card" aria-hidden="true"></div>
         <h3><a href="video-checker.html">Video quality checker</a></h3>
@@ -221,7 +244,7 @@ try { if (localStorage.getItem("still")) document.documentElement.dataset.still 
 </main>
 
 <footer class="foot"><div class="wrap">
-  <p>Every row, request, title and ID here is invented. The kinds of problems come from operations work, and the views are mine.</p>
+  <p>Every row, request, title, store, app and ID here is invented. Most of the problems come from operations work, and the views are mine.</p>
 </div></footer>
 </div>
 </body>
